@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 8
+names: ['Cheez-it', 'Clamp', 'Meat-Can', 'Mug', 'Plastic_Banana', 'Scissors', 'Starkist_Tuna', 'Tomato_Soup']
+
+roboflow:
+  workspace: luka-kajj5
+  project: 666-vnhgh
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/luka-kajj5/666-vnhgh/dataset/2

@@ -1,0 +1,9 @@
+# 合并数据集配置
+# Banana Detection v3 + My First Project v4
+
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 24
+names: ['adjustable_wrench', 'ba-na-na', 'cheez_it', 'coca_cola_half', 'nail', 'scissor', 'scotch_tape', 'basket', 'bo-w-l', 'brick', 'candy', 'chips', 'cola', 'cup', 'diece', 'glue', 'goblet', 'keylock', 'milk', 'mustard', 'noname', 'peg', 'pen', 'pen holder']

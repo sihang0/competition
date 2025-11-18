@@ -1,0 +1,116 @@
+WARNING:root:Failed to import ros dependencies in rigid_transforms.py
+WARNING:root:autolab_core not installed as catkin package, RigidTransform ros methods will be unavailable
+/home/luka/anygrasp_sdk/grasp_detection/gsnet/anygrasp.py:35: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+
+[2025-10-30 20:47:28.340] [info] [FlexivLic] public key SihangZhao.public_key & signature SihangZhao.signature are matched
+[2025-10-30 20:47:28.340] [info] [FlexivLic] license /home/luka/anygrasp_sdk/grasp_detection/license/SihangZhao.lic check passed.
+checking license on /home/luka/anygrasp_sdk/grasp_detection/gsnet.so
+license passed: True, state: FvrLicenseState.PASSED
+
+======================================================================
+🤖 YOLO + AnyGrasp 联合推理系统
+======================================================================
+
+📡 UDP 发送开启 -> 127.0.0.1:5005
+
+🚀 初始化系统...
+============================================================
+🤖 初始化 YOLO + AnyGrasp 集成系统
+============================================================
+
+📦 加载 YOLO 模型...
+✓ YOLO 模型加载成功
+  - 模型: best.pt
+  - 置信度阈值: 0.4
+
+📦 加载 AnyGrasp 模型...
+⚠️ 检测到压缩许可证 /home/luka/anygrasp_sdk/license/license.zip，请先解压得到 .lic 文件
+✓ 自动找到许可证: /home/luka/anygrasp_sdk/grasp_detection/license/SihangZhao.lic
+✓ AnyGrasp 模型加载成功
+  - Checkpoint: checkpoint_detection.tar
+
+✓ 系统初始化完成
+  - 保留前 5 个最佳抓取
+============================================================
+
+
+📸 加载图像...
+✓ RGB: 640x480
+✓ Depth: (480, 640)
+
+🔧 生成点云...
+✓ 点云: 17451 个点
+
+🔍 执行检测和抓取规划...
+
+============================================================
+🚀 开始处理
+============================================================
+
+🎯 YOLO 目标检测...
+  ✓ 检测到 1 个目标
+    [1] Plastic_Banana: 0.587 @ (597, 279)
+
+============================================================
+📦 处理目标 1/1: Plastic_Banana
+============================================================
+  ⚠️ 需要重新生成点云（待实现）
+  ✓ 提取目标点云: 17451 个点
+  ✓ 目标 3D 中心: (-0.014, -0.080, 0.456)
+  ✓ 工作空间范围:
+    x: [-0.476, 0.945]
+    y: [-0.406, 0.295]
+    z: [0.287, 2.003]
+🤖 AnyGrasp 计算抓取位姿...
+  ✓ 找到 5 个高质量抓取
+🎯 选择最佳抓取位姿...
+    [1] Conf: 0.209, Dist3D: 0.264m, Dist2D: 487.4px, Score: 0.383
+    [2] Conf: 0.177, Dist3D: 0.548m, Dist2D: 501.2px, Score: 0.318
+    [3] Conf: 0.164, Dist3D: 0.544m, Dist2D: 509.6px, Score: 0.309
+    [4] Conf: 0.152, Dist3D: 0.265m, Dist2D: 488.1px, Score: 0.344
+    [5] Conf: 0.131, Dist3D: 0.562m, Dist2D: 502.9px, Score: 0.284
+
+  ✓ 最佳抓取: 第 1 个
+    - 置信度: 0.209
+    - 综合评分: 0.383
+    - 3D 距离: 0.264 m
+    - 抓取宽度: 0.022 m
+
+  🎯 Plastic_Banana 最佳抓取六轴位姿:
+  ────────────────────────────────────────────────────────
+  📍 位置 (Position):
+     X:  -0.1297 m
+     Y:  -0.2409 m
+     Z:   0.6310 m
+
+  🔄 姿态 (Orientation - Euler ZYX):
+     Roll:      0.00° ( 0.0000 rad)
+     Pitch:   -25.47° (-0.4445 rad)
+     Yaw:      11.84° ( 0.2066 rad)
+
+  📊 抓取质量:
+     置信度: 0.209
+     抓取宽度: 21.6 mm
+     抓取深度: 20.0 mm
+  ────────────────────────────────────────────────────────
+
+============================================================
+✅ 处理完成: 成功处理 1/1 个目标
+============================================================
+
+
+✅ 找到 1 个可抓取目标:
+======================================================================
+
+目标 #1:
+  📦 类别: Plastic_Banana
+  📊 检测置信度: 58.72%
+  📏 边界框: [        553      180.93         640      376.86]
+
+  🎯 六轴抓取位姿:
+     位置 (XYZ): (-0.1297, -0.2409, 0.6310) 米
+     欧拉角 (RPY): (0.0°, -0.4°, 0.2°)
+     抓取宽度: 21.6 mm
+     抓取置信度: 20.85%
+📡 已通过 UDP 发送抓取位姿到 127.0.0.1:5005 → [-0.1296810507774353, -0.24087202548980713, 0.6309999823570251, 0.0, -0.0077578627810165664, 0.0036066873069164405]
+

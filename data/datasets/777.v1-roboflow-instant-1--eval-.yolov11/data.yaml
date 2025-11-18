@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 23
+names: ['Baseball', 'Bowl', 'Clamp', 'Coffee', 'Dice', 'Eggs_Plush', 'Foam_Brick', 'GU24_Adapter', 'Haribo_Golden_Bear', 'Honey', 'ICRA_Duck', 'Kong_Duck_ Dog_Toy', 'Meat-Can', 'MoWan', 'Mug', 'Padlock', 'Plastic_Banana', 'Plastic_Strawberry', 'Pocket Cube', 'Scotch_Tape', 'Starkist_Tuna', 'Tomato_Soup', 'Toothpaste']
+
+roboflow:
+  workspace: luka-kajj5
+  project: 777-zbfek
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/luka-kajj5/777-zbfek/dataset/1

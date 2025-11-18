@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 20
+names: ['Adjustable_Wrench', 'Baseball', 'Bowl', 'Cheez-it', 'Chips', 'Clamp', 'Coca_Cola_Full', 'Coca_Cola_Half', 'Dice', 'E27_Adapter', 'Eggs_Plush', 'Elmers_Glue', 'Flat_screwdriver', 'Foam_Brick', 'Frenches_Mustard', 'GU24_Adapter', 'Glove', 'Haribo_Golden_Bear', 'ICRA_Duck', 'chips']
+
+roboflow:
+  workspace: re-dqkrb
+  project: data2-yoluj
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/re-dqkrb/data2-yoluj/dataset/2

@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['pen']
+
+roboflow:
+  workspace: re-dqkrb
+  project: my-first-project-zoejb
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/re-dqkrb/my-first-project-zoejb/dataset/1
